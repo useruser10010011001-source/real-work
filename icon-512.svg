@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="100" fill="#0b192c"/>
+  <path d="M166 206h180v140a20 20 0 0 1-20 20H186a20 20 0 0 1-20-20V206z" fill="#ffffff"/>
+  <path d="M216 206v-30a20 20 0 0 1 20-20h40a20 20 0 0 1 20 20v30" fill="none" stroke="#38bdf8" stroke-width="20" stroke-linecap="round"/>
+  <text x="256" y="440" font-family="Arial, sans-serif" font-size="38" font-weight="bold" fill="#38bdf8" text-anchor="middle">بني موحلي</text>
+</svg>

@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خدمة بني موحلي — منصة التشغيل المحلية</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0b192c" />
+  <link rel="apple-touch-icon" href="icon-192.svg" />
+  <style>
+    :root {
+      --bg-dark: #0b192c;
+      --bg-card: #ffffff;
+      --bg-soft: #f1f5f9;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --success: #059669;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg-soft);
+      color: var(--text-main);
+      line-height: 1.55;
+      padding-bottom: 48px;
+    }
+
+    header.app-header {
+      background: linear-gradient(135deg, var(--bg-dark), #163254);
+      color: #fff;
+      padding: 18px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 18px rgba(11, 25, 44, 0.25);
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: #bae6fd;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    nav.tabs {
+      max-width: 1080px;
+      margin: 14px auto 0;
+      padding: 0 14px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    nav.tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      background: #fff;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--bg-dark);
+      color: #fff;
+      border-color: var(--bg-dark);
+    }
+
+    main.container {
+      max-width: 1080px;
+      margin: 16px auto 0;
+      padding: 0 14px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--bg-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text-main);
+    }
+
+    textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: auto;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-dark {
+      background: var(--bg-dark);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--bg-dark);
+      border-color: var(--border);
+    }
+
+    .btn-danger {
+      background: #fef2f2;
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .listing-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .listing-card.urgent {
+      border-color: var(--warning);
+      background: #fffbeb;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--bg-dark);
+    }
+
+    .badge.verified {
+      background: #ecfdf5;
+      color: var(--success);
+    }
+
+    .badge.urgent {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .meta-muted {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .kpi-box {
+      background: var(--bg-soft);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .kpi-val {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--bg-dark);
+    }
+
+    .chat-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      max-height: 280px;
+      overflow-y: auto;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .msg {
+      padding: 8px 12px;
+      border-radius: 10px;
+      max-width: 82%;
+      font-size: 0.9rem;
+    }
+
+    .msg.me {
+      align-self: flex-start;
+      background: var(--bg-dark);
+      color: #fff;
+    }
+
+    .msg.other {
+      align-self: flex-end;
+      background: #e2e8f0;
+      color: var(--text-main);
+    }
+
+    .alert-safety {
+      background: #eff6ff;
+      border-right: 4px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      color: #1e3a8a;
+      margin-bottom: 10px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg-dark);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      z-index: 100;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <h1>خدمة بني موحلي</h1>
+        <p>ربط أصحاب العمل بالعمال في بني موحلي والقرى الـ 11 — أول شهر مجاني ثم 1000 دج/شهر</p>
+      </div>
+      <div class="header-actions">
+        <span class="pill" id="subStatusPill">فترة مجانية: 30 يوم</span>
+        <button class="pill" id="installPwaBtn" type="button">تثبيت التطبيق</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="jobs">عروض العمل</button>
+    <button class="tab-btn" data-tab="workers">العمال المتاحون</button>
+    <button class="tab-btn" data-tab="post">أضف عرضاً (&lt; 60 ث)</button>
+    <button class="tab-btn" data-tab="chat">المحادثات <span id="chatCountBadge">(0)</span></button>
+    <button class="tab-btn" data-tab="account">حسابي والاشتراك</button>
+    <button class="tab-btn" data-tab="digest">ملخص أسبوعي</button>
+    <button class="tab-btn" data-tab="admin">الإدارة</button>
+  </nav>
+
+  <main class="container">
+    <!-- Filters -->
+    <section class="card" id="filterBar">
+      <div class="grid-3">
+        <div>
+          <label for="filterVillage">القرية / المنطقة</label>
+          <select id="filterVillage"></select>
+        </div>
+        <div>
+          <label for="filterProfession">المهنة / المجال</label>
+          <select id="filterProfession"></select>
+        </div>
+        <div>
+          <label for="filterSearch">بحث سريع</label>
+          <input id="filterSearch" type="search" placeholder="مثال: ترصيص، مطعم، بناء..." />
+        </div>
+      </div>
+    </section>
+
+    <!-- Jobs Tab -->
+    <section id="tab-jobs" class="card">
+      <div class="card-title">
+        <span>عروض العمل النشطة</span>
+        <span class="meta-muted" id="jobsCountLabel">0 عرض</span>
+      </div>
+      <div class="grid-2" id="jobsList"></div>
+    </section>
+
+    <!-- Workers Tab -->
+    <section id="tab-workers" class="card hidden">
+      <div class="card-title">
+        <span>العمال والحرفيون المتاحون</span>
+        <span class="meta-muted" id="workersCountLabel">0 عامل</span>
+      </div>
+      <div class="grid-2" id="workersList"></div>
+    </section>
+
+    <!-- Post Tab -->
+    <section id="tab-post" class="card hidden">
+      <div class="card-title">إضافة عرض عمل أو ملف عامل (أقل من 60 ثانية)</div>
+      <form id="postForm" class="grid-2">
+        <div>
+          <label for="postType">نوع الإعلان</label>
+          <select id="postType" required>
+            <option value="job">طلب عامل (صاحب عمل)</option>
+            <option value="worker">عرض خدماتي (عامل / حرفي)</option>
+          </select>
+        </div>
+        <div>
+          <label for="postTitle">الاسم أو عنوان العرض</label>
+          <input id="postTitle" type="text" required placeholder="مثال: مطلوب بناء في أحفير أو كهربائي منزل" />
+        </div>
+        <div>
+          <label for="postProfession">المهنة / المجال (18 مهنة)</label>
+          <select id="postProfession" required></select>
+        </div>
+        <div>
+          <label for="postVillage">القرية</label>
+          <select id="postVillage" required></select>
+        </div>
+        <div>
+          <label for="postPayAmount">الأجر المتوقع (دج)</label>
+          <input id="postPayAmount" type="number" min="0" step="100" placeholder="2500" />
+        </div>
+        <div>
+          <label for="postPayType">نوع الدفع</label>
+          <select id="postPayType">
+            <option value="يومي">يومي</option>
+            <option value="بالمهمة">بالمهمة</option>
+            <option value="شهري">شهري</option>
+          </select>
+        </div>
+        <div>
+          <label for="postPhone">رقم الهاتف (يُحفظ للتحقق والتواصل)</label>
+          <input id="postPhone" type="tel" required placeholder="0550 00 00 00" />
+        </div>
+        <div>
+          <label for="postExperience">الخبرة / تفاصيل مختصرة</label>
+          <input id="postExperience" type="text" placeholder="مثال: 5 سنوات خبرة، أدوات متوفرة" />
+        </div>
+        <div class="grid-2" style="grid-column: 1 / -1;">
+          <div class="check-row">
+            <input id="postAvailable" type="checkbox" checked />
+            <label for="postAvailable" style="margin:0;">متاح للعمل اليوم</label>
+          </div>
+          <div class="check-row">
+            <input id="postUrgent" type="checkbox" />
+            <label for="postUrgent" style="margin:0;">إشارة استعجال (تثبيت مؤقت)</label>
+          </div>
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <button class="btn btn-primary" type="submit">نشر العرض فوراً</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Chat Tab -->
+    <section id="tab-chat" class="card hidden">
+      <div class="card-title">المحادثة الداخلية المباشرة</div>
+      <div class="alert-safety">
+        تنبيه أمان: اتفقوا على النطاق، السعر، وموعد البداية كتابةً قبل التنقل، ولا تشاركوا رموزاً سرية.
+      </div>
+      <div class="chat-box" id="chatMessages"></div>
+      <form id="chatForm" style="display:flex; gap:8px; margin-top:10px;">
+        <input id="chatInput" type="text" placeholder="اكتب رسالتك هنا..." required />
+        <button class="btn btn-dark" type="submit">إرسال</button>
+      </form>
+    </section>
+
+    <!-- Account & Subscription Tab -->
+    <section id="tab-account" class="card hidden">
+      <div class="card-title">حسابي والاشتراك الشهري</div>
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="kpi-box">
+          <div class="kpi-val" id="kpiViews">0</div>
+          <div class="meta-muted">مشاهدة لملفك / عروضك</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val" id="kpiContacts">0</div>
+          <div class="meta-muted">اتصال / رسالة محققة</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val" id="kpiDaysLeft">30</div>
+          <div class="meta-muted">الأيام المتبقية في الاشتراك</div>
+        </div>
+      </div>
+      <p class="meta-muted" style="margin-bottom:12px;">
+        أول شهر مجاني بالكامل، وبعده رسوم الاشتراك <strong>1000 دج / شهرياً</strong> عبر بريدي موب، CCP، أو نقداً مع إثبات مرجعي.
+      </p>
+      <form id="paymentForm" class="grid-2">
+        <div>
+          <label for="payMethod">طريقة الدفع</label>
+          <select id="payMethod">
+            <option value="BaridiMob">بريدي موب (BaridiMob)</option>
+            <option value="CCP">حساب بريدي جاري (CCP)</option>
+            <option value="Cash">نقداً (تأكيد محلي)</option>
+          </select>
+        </div>
+        <div>
+          <label for="payRef">رقم العملية أو المرجع</label>
+          <input id="payRef" type="text" required placeholder="مثال: BM-2026-8841" />
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <button class="btn btn-primary" type="submit">إرسال طلب تجديد (1000 دج)</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Weekly Digest Tab -->
+    <section id="tab-digest" class="card hidden">
+      <div class="card-title">مولّد الملخص الأسبوعي للمشاركة</div>
+      <textarea id="digestOutput" readonly></textarea>
+      <div style="display:flex; gap:8px; margin-top:10px;">
+        <button class="btn btn-dark" id="refreshDigestBtn" type="button">توليد ملخص أسبوعي</button>
+        <button class="btn btn-outline" id="copyDigestBtn" type="button">نسخ النص</button>
+      </div>
+    </section>
+
+    <!-- Admin Tab -->
+    <section id="tab-admin" class="card hidden">
+      <div class="card-title">لوحة تحكم الإدارة — بني موحلي</div>
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="kpi-box">
+          <div class="kpi-val" id="kpiActivation">100%</div>
+          <div class="meta-muted">1. نسبة التفعيل بعد التسجيل</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val" id="kpiConversations">0</div>
+          <div class="meta-muted">2. المحادثات والاتصالات</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val" id="kpiRenewal">0%</div>
+          <div class="meta-muted">3. نسبة التجديد بعد اليوم 30</div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <h3 style="margin-bottom:8px;">طلبات الدفع المعلقة</h3>
+          <div id="pendingPaymentsList" style="display:grid; gap:8px;"></div>
+        </div>
+        <div>
+          <h3 style="margin-bottom:8px;">سجل التدقيق المالي (Audit Log)</h3>
+          <div id="auditLogList" style="display:grid; gap:6px;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script>
+    const VILLAGES = [
+      "بني موحلي مركز", "أحفير", "تيشي", "بوسعادة", "قنطيجة",
+      "أقمون", "تيزي يسان", "آيت ختال", "حيدوس", "أمزوق", "إغني فوغال"
+    ];
+
+    const PROFESSIONS = [
+      "بناء ومقاولات", "ترصيص صحي", "كهرباء معمارية", "صباغة وديكور",
+      "نجارة وألمنيوم", "حدادة ولحام", "مساعد مطعم / مقهى", "عامل محل تجاري",
+      "توصيل ونقل", "فلاحة وأشجار", "تنظيف وصيانة", "تبريد وتكييف",
+      "ميكانيك سيارات", "تركيب كاميرات وشبكات", "خياطة وتعديلات", "حلاقة",
+      "دروس خصوصية", "أعمال يومية عامة"
+    ];
+
+    const STORAGE_KEY = "khedma_bm_state_v1";
+
+    const defaultState = {
+      views: 12,
+      contacts: 0,
+      daysLeft: 30,
+      renewalsCount: 0,
+      totalUsers: 1,
+      ratedIds: [],
+      listings: [
+        {
+          id: "l1", type: "job", title: "مطلوب عامل بناء ومساعد", profession: "بناء ومقاولات",
+          village: "بني موحلي مركز", payAmount: 2500, payType: "يومي",
+          phone: "0551234567", experience: "ورشة قيد الإنجاز، انطلاق غداً",
+          available: true, urgent: true, verified: true, rating: 4.8, ratingCount: 6, lastSeen: "اليوم"
+        },
+        {
+          id: "l2", type: "worker", title: "كهربائي وتمديدات منزلية", profession: "كهرباء معمارية",
+          village: "تيشي", payAmount: 4000, payType: "بالمهمة",
+          phone: "0662345678", experience: "7 سنوات خبرة + فحص أعطال",
+          available: true, urgent: false, verified: true, rating: 4.9, ratingCount: 11, lastSeen: "منذ 15 د"
+        },
+        {
+          id: "l3", type: "worker", title: "رصاص صحي وصيانة سخانات", profession: "ترصيص صحي",
+          village: "أحفير", payAmount: 3000, payType: "بالمهمة",
+          phone: "0773456789", experience: "تدخل سريع في القرى المجاورة",
+          available: true, urgent: false, verified: false, rating: 4.5, ratingCount: 3, lastSeen: "منذ ساعة"
+        }
+      ],
+      chats: [
+        { id: "c1", sender: "other", text: "السلام عليكم، هل العرض ما زال متاحاً في بني موحلي؟" }
+      ],
+      payments: [
+        { id: "p1", method: "BaridiMob", ref: "BM-2026-104", status: "pending", amount: 1000 }
+      ],
+      auditLogs: [
+        { time: "اليوم", action: "تفعيل الفترة التجريبية المجانية (30 يوماً) للحساب الجديد" }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        return { ...structuredClone(defaultState), ...JSON.parse(raw) };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    let state = loadState();
+    let unlockedPhones = new Set();
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2400);
+    }
+
+    function maskPhone(phone, id) {
+      if (unlockedPhones.has(id)) return phone;
+      const clean = (phone || "").replace(/\s+/g, "");
+      if (clean.length < 6) return "رقم محمي";
+      return clean.slice(0, 4) + "•••" + clean.slice(-2);
+    }
+
+    function populateSelects() {
+      const fv = document.getElementById("filterVillage");
+      const fp = document.getElementById("filterProfession");
+      const pv = document.getElementById("postVillage");
+      const pp = document.getElementById("postProfession");
+
+      fv.innerHTML = `<option value="">كل القرى (11)</option>` + VILLAGES.map(v => `<option value="${v}">${v}</option>`).join("");
+      fp.innerHTML = `<option value="">كل المهن (18)</option>` + PROFESSIONS.map(p => `<option value="${p}">${p}</option>`).join("");
+      pv.innerHTML = VILLAGES.map(v => `<option value="${v}">${v}</option>`).join("");
+      pp.innerHTML = PROFESSIONS.map(p => `<option value="${p}">${p}</option>`).join("");
+    }
+
+    function renderListings() {
+      const vFilter = document.getElementById("filterVillage").value;
+      const pFilter = document.getElementById("filterProfession").value;
+      const qFilter = document.getElementById("filterSearch").value.trim().toLowerCase();
+
+      const matches = (item) => {
+        if (vFilter && item.village !== vFilter) return false;
+        if (pFilter && item.profession !== pFilter) return false;
+        if (qFilter) {
+          const hay = `${item.title} ${item.profession} ${item.village} ${item.experience}`.toLowerCase();
+          if (!hay.includes(qFilter)) return false;
+        }
+        return true;
+      };
+
+      const jobs = state.listings.filter(x => x.type === "job" && matches(x));
+      const workers = state.listings.filter(x => x.type === "worker" && matches(x));
+
+      document.getElementById("jobsCountLabel").textContent = `${jobs.length} عرض`;
+      document.getElementById("workersCountLabel").textContent = `${workers.length} عامل`;
+
+      const renderCard = (item) => `
+        <article class="listing-card ${item.urgent ? "urgent" : ""}">
+          <div class="badges">
+            <span class="badge">${item.village}</span>
+            <span class="badge">${item.profession}</span>
+            ${item.verified ? `<span class="badge verified">متحقق يدوياً</span>` : ""}
+            ${item.urgent ? `<span class="badge urgent">مستعجل</span>` : ""}
+          </div>
+          <h3 style="font-size:1rem; color:var(--bg-dark);">${item.title}</h3>
+          <div class="meta-muted">
+            الأجر: <strong>${item.payAmount ? item.payAmount + " دج" : "حسب الاتفاق"}</strong> (${item.payType}) • آخر ظهور: ${item.lastSeen}
+          </div>
+          <p class="meta-muted">${item.experience || "بدون تفاصيل إضافية"}</p>
+          <div class="meta-muted">التقييم: ★ ${item.rating.toFixed(1)} (${item.ratingCount} مهمة) • الهاتف: <strong id="phone-${item.id}">${maskPhone(item.phone, item.id)}</strong></div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;">
+            <button class="btn btn-outline" type="button" onclick="revealPhone('${item.id}')">إظهار الرقم</button>
+            <a class="btn btn-outline" href="tel:${item.phone}" onclick="trackContact()">اتصال</a>
+            <a class="btn btn-outline" target="_blank" rel="noopener" href="https://wa.me/213${item.phone.replace(/^0/, "")}" onclick="trackContact()">واتساب</a>
+            <button class="btn btn-primary" type="button" onclick="openChatFor('${item.title}')">محادثة</button>
+            <button class="btn btn-outline" type="button" onclick="rateListing('${item.id}')">تقييم ★</button>
+            <button class="btn btn-danger" type="button" onclick="reportListing('${item.id}')">إبلاغ</button>
+          </div>
+        </article>
+      `;
+
+      document.getElementById("jobsList").innerHTML = jobs.length ? jobs.map(renderCard).join("") : `<p class="meta-muted">لا توجد عروض مطابقة حالياً.</p>`;
+      document.getElementById("workersList").innerHTML = workers.length ? workers.map(renderCard).join("") : `<p class="meta-muted">لا يوجد عمال مطابقون حالياً.</p>`;
+    }
+
+    window.revealPhone = (id) => {
+      unlockedPhones.add(id);
+      state.views += 1;
+      saveState();
+      renderListings();
+      renderStats();
+    };
+
+    window.trackContact = () => {
+      state.contacts += 1;
+      saveState();
+      renderStats();
+    };
+
+    window.openChatFor = (title) => {
+      state.contacts += 1;
+      state.chats.push({ id: "c" + Date.now(), sender: "me", text: `مرحباً، أستفسر بخصوص: ${title}` });
+      saveState();
+      switchTab("chat");
+      renderChat();
+      renderStats();
+    };
+
+    window.rateListing = (id) => {
+      if (state.ratedIds.includes(id)) {
+        showToast("لقد قيّمت هذا الملف مسبقاً");
+        return;
+      }
+      const item = state.listings.find(x => x.id === id);
+      if (!item) return;
+      const total = item.rating * item.ratingCount + 5;
+      item.ratingCount += 1;
+      item.rating = Math.min(5, total / item.ratingCount);
+      state.ratedIds.push(id);
+      saveState();
+      renderListings();
+      showToast("تم تسجيل تقييمك (5 نجوم)");
+    };
+
+    window.reportListing = (id) => {
+      state.auditLogs.unshift({ time: "الآن", action: `بلاغ على الإعلان #${id} للمراجعة` });
+      saveState();
+      renderAdmin();
+      showToast("تم إرسال البلاغ للإدارة");
+    };
+
+    function renderChat() {
+      const box = document.getElementById("chatMessages");
+      box.innerHTML = state.chats.map(m => `<div class="msg ${m.sender}">${m.text}</div>`).join("");
+      box.scrollTop = box.scrollHeight;
+      document.getElementById("chatCountBadge").textContent = `(${state.chats.length})`;
+    }
+
+    function renderDigest() {
+      const top = state.listings.slice(0, 5).map(x => `• [${x.village}] ${x.title} — ${x.profession} (${x.payType})`).join("
+");
+      document.getElementById("digestOutput").value =
+        `ملخص خدمة بني موحلي الأسبوعي:
+${top || "لا توجد عروض بعد."}
+للتسجيل والاستفادة من الشهر المجاني (ثم 1000 دج/شهر) افتح التطبيق.`;
+    }
+
+    function renderStats() {
+      document.getElementById("kpiViews").textContent = state.views;
+      document.getElementById("kpiContacts").textContent = state.contacts;
+      document.getElementById("kpiDaysLeft").textContent = state.daysLeft;
+      document.getElementById("subStatusPill").textContent =
+        state.daysLeft > 0 ? `فترة مجانية/نشطة: ${state.daysLeft} يوم` : "اشتراك منتهٍ — 1000 دج/شهر";
+
+      document.getElementById("kpiActivation").textContent = "100%";
+      document.getElementById("kpiConversations").textContent = state.contacts + state.chats.length;
+      const renewalPct = Math.round((state.renewalsCount / Math.max(1, state.totalUsers)) * 100);
+      document.getElementById("kpiRenewal").textContent = `${renewalPct}%`;
+    }
+
+    function renderAdmin() {
+      const pending = state.payments.filter(p => p.status === "pending");
+      document.getElementById("pendingPaymentsList").innerHTML = pending.length
+        ? pending.map(p => `
+          <div class="listing-card">
+            <div><strong>${p.method}</strong> — مرجع: ${p.ref} (${p.amount} دج)</div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-primary" type="button" onclick="approvePayment('${p.id}')">تأكيد وتمديد 30 يوماً</button>
+            </div>
+          </div>
+        `).join("")
+        : `<p class="meta-muted">لا توجد طلبات معلقة.</p>`;
+
+      document.getElementById("auditLogList").innerHTML = state.auditLogs.map(l =>
+        `<div class="meta-muted">• [${l.time}] ${l.action}</div>`
+      ).join("");
+    }
+
+    window.approvePayment = (id) => {
+      const p = state.payments.find(x => x.id === id);
+      if (!p) return;
+      p.status = "approved";
+      state.daysLeft += 30;
+      state.renewalsCount += 1;
+      state.auditLogs.unshift({ time: "الآن", action: `تأكيد دفع ${p.ref} (1000 دج) وتمديد 30 يوماً` });
+      saveState();
+      renderAdmin();
+      renderStats();
+      showToast("تم تفعيل الاشتراك بنجاح");
+    };
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll("main.container > section[id^='tab-']").forEach(sec => {
+        sec.classList.toggle("hidden", sec.id !== `tab-${tabName}`);
+      });
+      if (tabName === "digest") renderDigest();
+      if (tabName === "admin") renderAdmin();
+      if (tabName === "chat") renderChat();
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    ["filterVillage", "filterProfession", "filterSearch"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderListings);
+    });
+
+    document.getElementById("postForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const item = {
+        id: "l" + Date.now(),
+        type: document.getElementById("postType").value,
+        title: document.getElementById("postTitle").value.trim(),
+        profession: document.getElementById("postProfession").value,
+        village: document.getElementById("postVillage").value,
+        payAmount: Number(document.getElementById("postPayAmount").value || 0),
+        payType: document.getElementById("postPayType").value,
+        phone: document.getElementById("postPhone").value.trim(),
+        experience: document.getElementById("postExperience").value.trim(),
+        available: document.getElementById("postAvailable").checked,
+        urgent: document.getElementById("postUrgent").checked,
+        verified: false,
+        rating: 5.0,
+        ratingCount: 0,
+        lastSeen: "الآن"
+      };
+      state.listings.unshift(item);
+      saveState();
+      e.target.reset();
+      switchTab(item.type === "job" ? "jobs" : "workers");
+      renderListings();
+      showToast("تم نشر العرض بنجاح");
+    });
+
+    document.getElementById("chatForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      if (!text) return;
+      state.chats.push({ id: "c" + Date.now(), sender: "me", text });
+      state.contacts += 1;
+      input.value = "";
+      saveState();
+      renderChat();
+      renderStats();
+    });
+
+    document.getElementById("paymentForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const method = document.getElementById("payMethod").value;
+      const ref = document.getElementById("payRef").value.trim();
+      state.payments.unshift({ id: "p" + Date.now(), method, ref, status: "pending", amount: 1000 });
+      state.auditLogs.unshift({ time: "الآن", action: `إرسال طلب دفع 1000 دج (${method} - ${ref})` });
+      saveState();
+      e.target.reset();
+      renderAdmin();
+      showToast("تم إرسال طلب التجديد للمراجعة");
+    });
+
+    document.getElementById("refreshDigestBtn").addEventListener("click", renderDigest);
+    document.getElementById("copyDigestBtn").addEventListener("click", async () => {
+      const txt = document.getElementById("digestOutput").value;
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast("تم نسخ الملخص");
+      } catch {
+        showToast("انسخ النص يدوياً من الخانة");
+      }
+    });
+
+    let deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+    document.getElementById("installPwaBtn").addEventListener("click", async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt = null;
+      } else {
+        showToast("من المتصفح: اختر إضافة إلى الشاشة الرئيسية");
+      }
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    populateSelects();
+    renderListings();
+    renderChat();
+    renderStats();
+    renderDigest();
+    renderAdmin();
+  </script>
+</body>
+</html>
